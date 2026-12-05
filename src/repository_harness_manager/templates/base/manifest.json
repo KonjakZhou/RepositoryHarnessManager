@@ -1,0 +1,24 @@
+{
+  "template_version": "0.1.0",
+  "files": [
+    "AGENTS.md",
+    ".harness/project.json",
+    ".harness/state.json",
+    ".harness/tasks/README.md",
+    ".harness/reports/README.md",
+    ".agents/skills/project-bootstrap/SKILL.md",
+    ".agents/skills/architecture-design/SKILL.md",
+    ".agents/skills/implement/SKILL.md",
+    ".agents/skills/debug/SKILL.md",
+    ".agents/skills/maintain/SKILL.md",
+    ".agents/skills/handoff/SKILL.md",
+    "docs/index.md",
+    "docs/product/brief.md",
+    "docs/architecture/overview.md",
+    "docs/architecture/modules.md",
+    "docs/architecture/boundaries.md",
+    "docs/architecture/decisions/README.md",
+    "docs/architecture/modules/README.md",
+    "docs/operations/development.md"
+  ]
+}

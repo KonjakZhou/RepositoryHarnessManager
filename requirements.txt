@@ -1,0 +1,2 @@
+# Runtime requirements: Python >=3.11; no third-party Python packages.
+# Canonical runtime dependencies are declared in pyproject.toml.
