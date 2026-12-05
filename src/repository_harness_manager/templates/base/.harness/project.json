@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "project": {
+    "name": {{PROJECT_NAME_JSON}},
+    "description": {{DESCRIPTION_JSON}},
+    "type": "unspecified",
+    "profile": {{PROFILE_JSON}},
+    "agent": "codex"
+  },
+  "architecture": {
+    "style": "undecided",
+    "status": "unreviewed",
+    "approved_at": null
+  },
+  "modules": []
+}

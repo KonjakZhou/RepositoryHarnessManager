@@ -1,0 +1,4 @@
+# Build/development tools. Tests use standard-library unittest.
+-r requirements.txt
+setuptools>=68
+wheel
