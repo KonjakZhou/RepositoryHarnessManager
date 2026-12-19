@@ -32,7 +32,7 @@ htmlcov/
 /.idea/
 /.vscode/
 
-# Independent example repository: preserve its own Git history
-/examples/field-notes/
+# Local example repositories have their own Git history
+/examples/
 
 # Bundled .agents/ and .harness/ directories are source assets, not caches.

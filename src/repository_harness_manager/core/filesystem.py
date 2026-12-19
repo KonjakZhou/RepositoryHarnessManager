@@ -7,6 +7,7 @@ from hashlib import sha256
 
 import os
 from pathlib import Path, PurePath
+import stat
 import tempfile
 
 
@@ -34,10 +35,12 @@ def compare_file(path: Path, content: bytes) -> str:
     if path.is_symlink():
         return "conflict"
     try:
+        if not stat.S_ISREG(path.stat().st_mode):
+            return "conflict"
         return "unchanged" if path.read_bytes() == content else "conflict"
     except FileNotFoundError:
         return "create"
-    except (IsADirectoryError, PermissionError):
+    except (IsADirectoryError, NotADirectoryError, PermissionError):
         return "conflict"
 
 

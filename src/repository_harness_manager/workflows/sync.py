@@ -7,14 +7,14 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from ..core.filesystem import FileConflictError, target_path
+from ..core.filesystem import target_path
+from ..core.manifest import MANIFEST_PATH, parse_manifest
 from ..core.reporting import Report
 from ..core.transaction import FileChange, Transaction
 from .health import HealthReport, inspect_repository
 
 
 INDEX_PATH = "docs/architecture/modules.md"
-MANIFEST_PATH = ".harness/managed-files.json"
 
 
 def module_index(modules: list[dict]) -> bytes:
@@ -48,21 +48,21 @@ def plan_sync(root: Path) -> SyncPlan:
     manifest_path = target_path(root, MANIFEST_PATH)
     try:
         original_manifest = manifest_path.read_bytes()
-        manifest = json.loads(original_manifest)
+        manifest = parse_manifest(original_manifest)
         records = manifest["files"]
         record = next(item for item in records if item["path"] == INDEX_PATH)
         baseline = record["sha256"]
-    except (OSError, ValueError, TypeError, KeyError, StopIteration) as error:
-        raise ValueError("managed file manifest is invalid or lacks the module index") from error
+    except (OSError, StopIteration) as error:
+        raise ValueError(f"请检查 {MANIFEST_PATH} 是否可读取且包含模块索引记录") from error
     desired = module_index(health.config.modules)
     index_path = target_path(root, INDEX_PATH)
-    if index_path.is_file() and index_path.read_bytes() == desired:
+    if index_path.is_file() and index_path.read_bytes() == desired and baseline == sha256(desired).hexdigest():
         changes: list[FileChange] = []
     else:
         record["sha256"] = sha256(desired).hexdigest()
         revised = (json.dumps(manifest, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
         changes = [
-            FileChange(INDEX_PATH, desired, baseline),
+            FileChange(INDEX_PATH, desired, baseline if index_path.exists() else None),
             FileChange(MANIFEST_PATH, revised, sha256(original_manifest).hexdigest()),
         ]
     return SyncPlan(root, health, Transaction(root, changes))
