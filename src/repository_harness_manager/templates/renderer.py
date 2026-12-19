@@ -30,7 +30,9 @@ class TemplateBundle:
     changes: tuple[FileChange, ...]
 
 
-def render_base(project_name: str, profile: str = "generic", description: str = "") -> TemplateBundle:
+def render_base(
+    project_name: str, profile: str = "generic", description: str = "", *, include_agents: bool = True,
+) -> TemplateBundle:
     """Return proposed files, including a hash manifest for later safe updates."""
     if not isinstance(project_name, str) or not project_name.strip() or any(ord(c) < 32 for c in project_name):
         raise TemplateError("project name must be a nonempty single line")
@@ -55,6 +57,8 @@ def render_base(project_name: str, profile: str = "generic", description: str = 
     for name in names:
         if name.startswith("/") or ".." in name.split("/") or not name:
             raise TemplateError(f"unsafe template path: {name}")
+        if name == "AGENTS.md" and not include_agents:
+            continue
         content = root.joinpath(*name.split("/")).read_text(encoding="utf-8")
         tokens = set(_TOKEN.findall(content))
         unknown = tokens - replacements.keys()

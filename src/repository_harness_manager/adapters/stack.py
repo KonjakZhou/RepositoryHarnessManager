@@ -8,12 +8,36 @@ from pathlib import Path
 import tomllib
 
 
+_NODE_LOCKFILES = {
+    "npm": ("package-lock.json", "npm-shrinkwrap.json"),
+    "pnpm": ("pnpm-lock.yaml",),
+    "yarn": ("yarn.lock",),
+    "bun": ("bun.lock", "bun.lockb"),
+}
+
+
 @dataclass(frozen=True)
 class StackReport:
     profile: str
     signals: tuple[str, ...]
     commands: tuple[str, ...]
     findings: tuple[str, ...]
+
+
+def _node_package_manager(root: Path, data: dict, signals: list[str]) -> str:
+    declared = data.get("packageManager")
+    manager = declared.partition("@")[0] if isinstance(declared, str) else ""
+    if manager in _NODE_LOCKFILES:
+        signals.append(f"packageManager:{manager}")
+    detected = []
+    for candidate, lockfiles in _NODE_LOCKFILES.items():
+        present = [name for name in lockfiles if (root / name).is_file()]
+        if present:
+            signals.extend(present)
+            detected.append(candidate)
+    if manager in _NODE_LOCKFILES:
+        return manager
+    return detected[0] if len(detected) == 1 else "npm"
 
 
 def inspect_stack(root: Path) -> StackReport:
@@ -45,13 +69,21 @@ def inspect_stack(root: Path) -> StackReport:
             data = json.loads(package.read_text(encoding="utf-8"))
             if not isinstance(data, dict):
                 raise ValueError("root must be a JSON object")
+            manager = _node_package_manager(root, data, signals)
+            for name in ("tsconfig.json", "pnpm-workspace.yaml"):
+                if (root / name).is_file():
+                    signals.append(name)
+            for name in ("electron", "react", "typescript", "vite"):
+                if any(isinstance(deps, dict) and name in deps for deps in
+                       (data.get("dependencies"), data.get("devDependencies"))):
+                    signals.append(f"dependency:{name}")
             scripts = data.get("scripts", {})
             if not isinstance(scripts, dict):
                 findings.append("package.json scripts must be an object")
             else:
-                for key in ("test", "lint", "build"):
+                for key in ("test", "lint", "check", "build"):
                     if isinstance(scripts.get(key), str):
-                        commands.append(f"npm run {key}")
+                        commands.append(f"{manager} run {key}")
         except (ValueError, UnicodeError) as error:
             findings.append(f"invalid package.json: {error}")
     if python and node:

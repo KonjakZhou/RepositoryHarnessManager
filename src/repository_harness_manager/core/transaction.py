@@ -40,8 +40,10 @@ class Transaction:
             results.append(FileResult(change.path, outcome))
         return Report(results)
 
-    def apply(self) -> Report:
+    def apply(self, *, expected: Report | None = None) -> Report:
         preview = self.preview()
+        if expected is not None and preview != expected:
+            raise FileConflictError("文件在确认后发生变化，请重新预览")
         if preview.has_conflicts:
             raise FileConflictError(preview.to_text())
         applied: list[tuple[Path, bytes | None, bytes]] = []
@@ -56,17 +58,44 @@ class Transaction:
                     original = target.read_bytes()
                     atomic_replace_if_hash(target, change.content, change.expected_sha256)
                     applied.append((target, original, change.content))
-        except Exception:
+        except (Exception, KeyboardInterrupt) as error:
+            failed = []
             for target, original, content in reversed(applied):
-                if target.is_file() and not target.is_symlink() and target.read_bytes() == content:
+                try:
+                    if target.is_symlink() or not target.is_file() or target.read_bytes() != content:
+                        failed.append(str(target))
+                        continue
                     if original is None:
                         target.unlink()
                     else:
                         atomic_replace_if_hash(target, original, sha256(content).hexdigest())
+                except (OSError, FileConflictError):
+                    failed.append(str(target))
+            if failed:
+                raise FileConflictError("回滚未完成：" + ", ".join(failed)) from error
             raise
         return Report([
             FileResult(item.path, "created" if item.outcome == "create" else
                        "updated" if item.outcome == "update" else "unchanged")
             for item in preview.results
         ])
+
+    def with_choices(self, choices: dict[str, str], *, hashes: dict[str, str] | None = None) -> "Transaction":
+        """Build a guarded transaction after explicit conflict choices."""
+        changes = []
+        for change in self.changes:
+            choice = choices.get(change.path)
+            if choice == "skip":
+                continue
+            if choice == "overwrite":
+                target = target_path(self.root, change.path)
+                if target.is_symlink() or not target.is_file():
+                    raise FileConflictError(f"cannot overwrite non-regular file: {change.path}")
+                current = sha256(target.read_bytes()).hexdigest()
+                if hashes is not None and current != hashes.get(change.path):
+                    raise FileConflictError(f"文件在选择期间发生变化，请重新预览：{change.path}")
+                changes.append(FileChange(change.path, change.content, current))
+            else:
+                changes.append(change)
+        return Transaction(self.root, changes)
 
