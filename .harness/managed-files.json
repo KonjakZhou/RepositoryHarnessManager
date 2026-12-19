@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "template_version": "0.1.0",
+  "files": [
+    {
+      "path": ".harness/project.json",
+      "sha256": "4e2f96276f1711d718bd59aaf9a2d29f311707ea24bfd66167352b9b9e2359cf",
+      "mode": "editable"
+    },
+    {
+      "path": ".harness/state.json",
+      "sha256": "ce3d1bef52dd798961309a30a9b326aff993822abb1554aa81b074d5f78358fd",
+      "mode": "editable"
+    },
+    {
+      "path": ".harness/tasks/README.md",
+      "sha256": "3af0b07e4d02ea4c39b98acb952d30c8cd7b3d87b5f023e482ec854cec1ff6d5",
+      "mode": "managed"
+    },
+    {
+      "path": ".harness/reports/README.md",
+      "sha256": "384d2078010693e789c010ed6a51e1fe77044e450e7396695a9bbcb88a8400d4",
+      "mode": "managed"
+    },
+    {
+      "path": ".agents/skills/project-bootstrap/SKILL.md",
+      "sha256": "c2f27aa08e80cb4b5dc863b9941a6ae3a9320f9659644876503a45f052bcfbe6",
+      "mode": "managed"
+    },
+    {
+      "path": ".agents/skills/architecture-design/SKILL.md",
+      "sha256": "015c5337b621565da69798bdedb78aadb93dd7647ef16b3bb6010b3fc03d3d8a",
+      "mode": "managed"
+    },
+    {
+      "path": ".agents/skills/implement/SKILL.md",
+      "sha256": "2ed6b4f2acc23ff22a3b8072170d150f0d33ffe43465c2da91b846483a5c75b5",
+      "mode": "managed"
+    },
+    {
+      "path": ".agents/skills/debug/SKILL.md",
+      "sha256": "11cfef013b24dbf2086da32ca4dcee7842e1ddc6159f056d649508d161d3d35e",
+      "mode": "managed"
+    },
+    {
+      "path": ".agents/skills/maintain/SKILL.md",
+      "sha256": "f05bfc3ffd5038bb342436261b77789b58b1776e32a46bbfd8ec25282b9bfcdd",
+      "mode": "managed"
+    },
+    {
+      "path": ".agents/skills/handoff/SKILL.md",
+      "sha256": "cfb95acd014b8515b470f5d13d89ad508523ae98819295e0c6bef798d10cfb0e",
+      "mode": "managed"
+    },
+    {
+      "path": "docs/index.md",
+      "sha256": "fefc46c7c7d0de6d8f1eb9d5af78fdc0c4d2ed51cb26a9b94d6165fe1eb125e8",
+      "mode": "managed"
+    },
+    {
+      "path": "docs/product/brief.md",
+      "sha256": "7aab1646f65409856693164035796abb91db702f3434e0a712b1a417e79aa50c",
+      "mode": "editable"
+    },
+    {
+      "path": "docs/architecture/overview.md",
+      "sha256": "2bed3fbfed8c27f27f3e55466dc24eb37d3d4da023f7bd6d2de9b3d2ea50bf88",
+      "mode": "editable"
+    },
+    {
+      "path": "docs/architecture/modules.md",
+      "sha256": "40355e8b8c4824f01c14d0cb6ed589d3fd3a5f2d9327b621462214c46248b678",
+      "mode": "managed"
+    },
+    {
+      "path": "docs/architecture/boundaries.md",
+      "sha256": "ef5623819d75624f58b1c4b3d6d3f3d63201c50dfec20e240055434ddabd580f",
+      "mode": "editable"
+    },
+    {
+      "path": "docs/architecture/decisions/README.md",
+      "sha256": "26ef4d41a56009cf396b6569da21fc58d49d61ee8cb9dcdf676809f5032f9c64",
+      "mode": "managed"
+    },
+    {
+      "path": "docs/architecture/modules/README.md",
+      "sha256": "81ebe2e1b8ff0853ee714cca7bda8fbdb4fe8c455948d8ce207775c54f8d1b68",
+      "mode": "managed"
+    },
+    {
+      "path": "docs/operations/development.md",
+      "sha256": "124c15017fb1cae6ad973b6e4ef958155c5966143dffe477a4816ff49b5bdf3d",
+      "mode": "editable"
+    }
+  ]
+}
