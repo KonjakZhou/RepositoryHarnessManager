@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "project": {
+    "name": "RepositoryHarnessManager",
+    "description": "Set up and maintain repository guidance for coding agents.",
+    "type": "cli",
+    "profile": "python",
+    "agent": "codex"
+  },
+  "architecture": {
+    "style": "layered CLI",
+    "status": "unreviewed",
+    "approved_at": null
+  },
+  "modules": [
+    {
+      "id": "cli",
+      "name": "Command line",
+      "path": "src/repository_harness_manager/cli.py",
+      "responsibility": "Parse arguments, manage confirmation, and dispatch CLI workflows.",
+      "layer": "interface",
+      "status": "approved",
+      "confidence": "confirmed",
+      "depends_on": [
+        "core",
+        "templates",
+        "workflows"
+      ]
+    },
+    {
+      "id": "workflows",
+      "name": "Workflows",
+      "path": "src/repository_harness_manager/workflows",
+      "responsibility": "Plan setup and synchronization, inspect health, and recover task context.",
+      "layer": "application",
+      "status": "approved",
+      "confidence": "confirmed",
+      "depends_on": [
+        "adapters",
+        "core",
+        "templates"
+      ]
+    },
+    {
+      "id": "adapters",
+      "name": "Stack and dependency adapters",
+      "path": "src/repository_harness_manager/adapters",
+      "responsibility": "Inspect stack signals and collect static module dependency evidence.",
+      "layer": "adapter",
+      "status": "approved",
+      "confidence": "confirmed",
+      "depends_on": []
+    },
+    {
+      "id": "templates",
+      "name": "Repository templates",
+      "path": "src/repository_harness_manager/templates",
+      "responsibility": "Render bundled guidance and managed file records.",
+      "layer": "adapter",
+      "status": "approved",
+      "confidence": "confirmed",
+      "depends_on": [
+        "core"
+      ]
+    },
+    {
+      "id": "core",
+      "name": "Core primitives",
+      "path": "src/repository_harness_manager/core",
+      "responsibility": "Validate configuration and provide Git, filesystem, reporting, and transaction primitives.",
+      "layer": "foundation",
+      "status": "approved",
+      "confidence": "confirmed",
+      "depends_on": []
+    }
+  ]
+}

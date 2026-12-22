@@ -23,5 +23,20 @@ jobs:
       - run: RepositoryHarnessManager --version
       - run: RHM --help
       - run: RHM --version
+      - name: Check repository harness health
+        run: RHM doctor . --json
+      - name: Check generated module index
+        run: |
+          RHM sync . --dry-run --json > "$RUNNER_TEMP/rhm-sync.json"
+          cat "$RUNNER_TEMP/rhm-sync.json"
+          python - "$RUNNER_TEMP/rhm-sync.json" <<'PY'
+          import json
+          from pathlib import Path
+          import sys
+
+          report = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+          if report["status"] != "unchanged":
+              sys.exit("Module index is out of date. Review RHM sync . --dry-run, then apply the plan.")
+          PY
       - run: python -c 'from repository_harness_manager.templates.renderer import render_base; assert len(render_base("sample").changes) > 15'
 
